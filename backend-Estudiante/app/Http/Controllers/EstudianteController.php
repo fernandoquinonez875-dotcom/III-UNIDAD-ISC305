@@ -38,4 +38,24 @@ class EstudianteController extends Controller
 
         return response()->json($estudiante, 201);
     }
+
+        public function update(Request $request, int $id)
+    {
+        $estudiante = Estudiante::findOrFail($id);
+
+        $datos = $request->validate([
+            'dni' => ['required', 'regex:/^[0-9]{13}$/',
+                Rule::unique('estudiantes', 'dni')->ignore($estudiante)],
+            'nombre' => ['required', 'string', 'max:100'],
+            'fecha_nacimiento' => ['required', 'date',
+                'before_or_equal:today'],
+        ]);
+
+        $estudiante->dni = $datos['dni'];
+        $estudiante->nombre = $datos['nombre'];
+        $estudiante->fecha_nacimiento = $datos['fecha_nacimiento'];
+        $estudiante->save();
+
+        return response()->json($estudiante, 200);
+    }
 }
