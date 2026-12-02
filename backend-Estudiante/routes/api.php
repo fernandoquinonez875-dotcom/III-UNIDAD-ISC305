@@ -13,3 +13,4 @@ Route::get('/hola', function () {
 Route::get('/estudiantes', [EstudianteController::class, 'index']);
 Route::get('/estudiantes/{id}', [EstudianteController::class, 'show'])
     ->whereNumber('id');
+Route::post('/estudiantes', [EstudianteController::class, 'store']);
