@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\EstudianteController;
 
 Route::get('/hola', function () {
     return response()->json([
@@ -8,3 +9,7 @@ Route::get('/hola', function () {
         'asignatura' => 'ISC-305 Programación Web',
     ]);
 });
+
+Route::get('/estudiantes', [EstudianteController::class, 'index']);
+Route::get('/estudiantes/{id}', [EstudianteController::class, 'show'])
+    ->whereNumber('id');
