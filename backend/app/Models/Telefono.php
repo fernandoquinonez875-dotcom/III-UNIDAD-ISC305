@@ -1,10 +1,11 @@
 <?php
-
 namespace App\Models;
-
-use Illuminate\Database\Eloquent\Model;
-
-class Telefono extends Model
+class Telefono extends ModelBase
 {
-    //
+ protected $table = 'telefonos';
+ protected $fillable = ['numero', 'tipo'];
+ public function persona()
+ {
+ return $this->belongsTo(Persona::class, 'persona_id');
+ }
 }

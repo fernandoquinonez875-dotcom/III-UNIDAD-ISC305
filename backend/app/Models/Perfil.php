@@ -1,20 +1,17 @@
 <?php
-
 namespace App\Models;
-
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
 class Perfil extends ModelBase
 {
-    protected $table = 'perfiles';
+ protected $table = 'perfiles';
+ protected $fillable = ['direccion', 'ocupacion'];
 
-    protected $fillable = ['persona_id', 'direccion', 'ocupacion'];
+ public function persona()
+ {
+ return $this->belongsTo(Persona::class, 'persona_id');
+ }
 
-    /**
-     * Relación inversa: el perfil pertenece a una persona.
-     */
-    public function persona(): BelongsTo
-    {
-        return $this->belongsTo(Persona::class, 'persona_id', 'id');
-    }
+ public function perfil()
+{
+ return $this->hasOne(Perfil::class, 'persona_id');
 }
+ }
