@@ -1,11 +1,22 @@
 <?php
 namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 class Persona extends ModelBase
 {
  use HasFactory;
  protected $table = 'personas';
  protected $fillable = ['dni', 'nombre', 'fecha_nacimiento'];
+
+ /**
+  * Obtiene el perfil asociado a esta persona.
+  * La clave foránea persona_id está en perfiles y apunta al id de personas.
+  */
+ public function perfil(): HasOne
+ {
+ return $this->hasOne(Perfil::class, 'persona_id', 'id');
+ }
+
  public function creador()
  {
  return $this->belongsTo(User::class, 'created_by');
