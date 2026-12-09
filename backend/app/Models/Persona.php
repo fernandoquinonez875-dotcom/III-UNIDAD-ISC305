@@ -34,4 +34,13 @@ class Persona extends ModelBase
 {
  return $this->hasMany(Telefono::class, 'persona_id');
 }
+
+public function cursos()
+{
+ return $this->belongsToMany(
+ Curso::class, 'curso_persona',
+ 'persona_id', 'curso_id'
+ )->withTimestamps();
+}
+
 }
